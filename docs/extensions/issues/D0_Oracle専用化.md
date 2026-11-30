@@ -5,14 +5,14 @@
 
 ## 目的
 
-Oracleを唯一の保存先として使えるようにする。CSV用ソースは残す。
+Oracle DBを利用する構成に統一する。保存方式の切替機構は残し、CSV用ソースは削除する。
 
 ## 作業
 
-RepositoryProducerの選択処理、保存先設定、テスト設定・注入処理を整理する。
+`CsvSensorDataRepository.java`を削除し、CSV専用の設定とテストを整理する。`RepositoryProducer`・`StorageType`・`app.storage.type`は維持し、`JDBC`選択時はOracle用Repositoryを提供、`CSV`選択時は非対応のエラーを通知する。CDIテストと注入処理を確認する。
 
 ## 完成条件
 
-MQTT→Oracle保存、REST→Web表示、CSV設定なしでの起動を確認する。
+`JDBC`設定でMQTT→Oracle保存、REST→Web表示が動作すること、`CSV`指定は非対応としてエラーになること、保存方式の切替機構が残っていることを確認する。
 
 対応するテストを実施し、結果をPRに記録してレビューを受けること。

@@ -4,16 +4,18 @@
 
 ## 完成後の動作
 
-MQTTで受信したセンサーデータをOracle DBに保存し、REST APIとWeb画面から取得できます。CSVとOracleを選択する設定は廃止します。
+MQTTで受信したセンサーデータをOracle DBに保存し、REST APIとWeb画面から取得できます。保存方式の選択機構は維持しますが、この追加開発で利用できる保存先はOracle DB（JDBC）のみです。
 
 ## 対象
 
-- `RepositoryProducer`は`JdbcSensorDataRepository`を提供する。
-- `CsvSensorDataRepository`のJavaソースは**削除しない**。ただし実行時には選択しない。
-- CSV保存先設定と保存方式切替設定を使わない構成にする。
-- テスト用設定とProducerのJUnitテストをOracle専用の構成に合わせて見直す。
-- 既存の`SensorDataRepository`インターフェースは維持する。
+- `CsvSensorDataRepository.java`を削除する。CSV専用の設定・テストも不要なものを整理する。
+- `RepositoryProducer`と`StorageType`は残し、`app.storage.type`で保存方式を選択する仕組みを維持する。
+- `JDBC`指定時には、`RepositoryProducer`が`JdbcSensorDataRepository`を提供する。
+- `CSV`指定時には、未対応の保存方式として明確にエラーにする。JDBCへの暗黙的な切替は行わない。
+- 初期設定は`JDBC`とし、CSVファイルのパス設定を不要とする。
+- 保存方式の変更に伴うCDIテスト、テスト用設定、起動確認の内容を見直す。
+- `SensorDataRepository`は追加機能に必要な変更を行ってよい。保存・取得の呼出しは、引き続きインターフェースを介して行う。
 
 ## 動作条件
 
-Oracle接続、MQTT受信→保存、`GET /api/sensors`、Web一覧表示が動作すること。
+`JDBC`設定でOracle接続、MQTT受信→保存、`GET /api/sensors`、Web一覧表示が動作すること。`CSV`を指定した場合は非対応であることが分かるエラーになること。
