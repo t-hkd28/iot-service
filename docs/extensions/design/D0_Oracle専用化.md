@@ -1,5 +1,7 @@
 # Oracle専用化：設計
 
+[追加開発の全体像・課題一覧](../README.md) ／ [テスト仕様書](../tests/README.md)
+
 ## 完成後の動作
 
 MQTTで受信したセンサーデータをOracle DBに保存し、REST APIとWeb画面から取得できます。CSVとOracleを選択する設定は廃止します。
