@@ -18,6 +18,6 @@ class RepositoryProducerJdbcTest {
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T05_02_JDBC方式を注入() {
-		// TODO（対応するテスト仕様書を参照）：設定に従ってJDBC用の部品が注入されることを確認する。
+		// TODO（対応するテスト仕様書を参照）：CDIから注入したRepositoryの実体がJDBC用であることを確認する。注入時にはプロキシが渡される場合がある点に注意する。
 	}
 }

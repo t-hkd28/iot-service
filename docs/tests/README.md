@@ -50,6 +50,7 @@ flowchart LR
 - Mockitoで作った `DataSource` や `Repository` は**実際にはDBへアクセスしない**。SQL文法、DB制約、QuarkusのHTTP応答は別途結合試験で確認する。
 - **テスト起動方式の使い分け**：`SensorDataService`・`RepositoryProducer`・`SensorResource` は `@QuarkusTest` でQuarkus/CDIを起動する。`AbstractSensorDataRepository`・`JdbcSensorDataRepository` はCDI管理外なので普通のJUnitで確認する。`SensorResource` はCDIから注入した実体のメソッドを直接呼び、HTTPリクエストは送らない。HTTP経由の確認は結合試験で実施する。
 - `@InjectMock` は依存先だけをモック化する。テスト対象自身は `@Inject` で取得する。
+- **RepositoryProducerのCDI試験**：`@ApplicationScoped`で提供された`SensorDataRepository`は、`@Inject`時にクライアントプロキシとして渡される。実装クラスの種類はプロキシの表面ではなく、委譲先の実体で確認する（Test_05参照）。
 - テスト用の `CsvStorageProfile` はCSV方式・MQTT無効を設定し、実Oracle/Brokerに依存せずにQuarkusを起動する。`JdbcStorageProfile` は保存先選択だけを確認し、SQLは実行しない。
 
 ## 4. 試験用データの共通例
