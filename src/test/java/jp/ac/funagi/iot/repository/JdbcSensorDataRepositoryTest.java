@@ -14,6 +14,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
+import jp.ac.funagi.iot.model.SensorData;
+
 /** Test_02/03：DB接続の振る舞いをMockitoで代替する。 */
 class JdbcSensorDataRepositoryTest {
 	private DataSource source;
@@ -35,20 +37,38 @@ class JdbcSensorDataRepositoryTest {
 
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
-	void T02_01_保存用SQLと値() {
-		// TODO（対応するテスト仕様書を参照）：1件保存し、テーブル名・項目の順序・値の型・実行回数を確認する。
+	void T02_01_doSave_success() {
+		// TODO（対応するテスト仕様書を参照）：
+//		1件保存し、テーブル名・項目の順序・値の型・実行回数を確認する。
+		/*T02-01	DB接続と登録処理が成功する条件を準備し、
+		 * 温度23.5・識別子「TRAIN-01」・単位「C」・2026年11月20日10時の
+		 * データを1件保存する。
+		 * 	センサーデータ表に5項目を登録するSQLが準備され、
+		 * 各項目の値が正しい順序と型で設定され、登録処理が1回実行される。*/
+		
+		SensorData data
+		= new SensorData(
+				"TRAIN-01", "TEMPERATURE", 23.5,
+				"C", "2026-11-20T10:00:00");
 	}
 
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T02_02_保存後に資源解放() {
-		// TODO（対応するテスト仕様書を参照）：データ登録後に接続・SQL操作用の資源が解放されることを確認する。
+		// TODO（対応するテスト仕様書を参照）：
+//		データ登録後に接続・SQL操作用の資源が解放されることを確認する。
+		/*T02-02	正常なデータ1件を登録する。
+		 * 	登録処理の終了後、SQL実行に使った資源とDB接続がそれぞれ解放される。*/
 	}
 
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T02_03_接続失敗の例外変換() {
-		// TODO（対応するテスト仕様書を参照）：DB接続失敗を再現し、原因情報を失わずに例外が通知されることを確認する。
+		// TODO（対応するテスト仕様書を参照）：
+//		DB接続失敗を再現し、原因情報を失わずに例外が通知されることを確認する。
+		/*T02-03	DB接続を開始できない条件を用意して保存を試みる。
+		 * 	データアクセスの失敗を表す例外が発生し、元のDB接続エラーの情報が
+		 * 保持される。*/
 	}
 
 	@Test
