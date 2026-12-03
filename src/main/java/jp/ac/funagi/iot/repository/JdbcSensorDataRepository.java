@@ -2,13 +2,16 @@ package jp.ac.funagi.iot.repository;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.sql.DataSource;
 
 import jp.ac.funagi.iot.model.SensorData;
+import jp.ac.funagi.iot.model.SensorType;
 
 /** 【訓練生実装】JDBCを使ってOracle Databaseとやり取りする。 */
 public class JdbcSensorDataRepository
@@ -96,9 +99,67 @@ public class JdbcSensorDataRepository
 	}
 
 	@Override
-	protected List<SensorData> doFindAll(int limit) {
+	protected List<SensorData> doFindAll(int limit)
+	{
 		// TODO: 測定日時の降順で最大limit件をSELECTする。
 		// TODO: ResultSetの各行をSensorDataに変換してListで返す。
-		throw new UnsupportedOperationException("TODO: JDBCによるSELECTを実装してください");
+		
+		List<SensorData> dataList = new ArrayList<>();
+		String sql = 
+				"SELECT * FROM "
+				+ "("
+				+ "SELECT * "
+				+ "FROM sensor_data "
+				+ "ORDER BY measured_at DESC, id DESC"
+				+ ") "
+				+ "WHERE ROWNUM <= ?";
+		
+		try (Connection con = dataSource.getConnection();
+				PreparedStatement ps = con.prepareStatement(sql))
+		{
+			ps.setInt(1, limit);
+			try (ResultSet rs = ps.executeQuery()) 
+			{
+				while(rs.next())
+				{
+					dataList.add(
+							new SensorData(
+									rs.getString("SENSOR_ID"),
+									SensorType.valueOf(rs.getString("SENSOR_TYPE")), 
+									rs.getDouble("SENSOR_VALUE"),
+									rs.getString("UNIT"),
+									rs.getTimestamp("MEASURED_AT").toLocalDateTime())
+							);
+				}
+			}
+		} 
+		catch (SQLException e) 
+		{
+			throw new RepositoryException(
+					"センサーデータの取得に失敗しました。", e);
+		}
+		
+		return dataList;
 	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

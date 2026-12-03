@@ -10,6 +10,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import javax.sql.DataSource;
 
@@ -119,24 +120,65 @@ class JdbcSensorDataRepositoryTest {
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T03_01_検索の並びと件数() {
-		// TODO（対応するテスト仕様書を参照）：新旧2件の検索結果を再現し、値・並び順と件数指定を確認する。
+		// TODO（対応するテスト仕様書を参照）：
+//		新旧2件の検索結果を再現し、値・並び順と件数指定を確認する。
+		/*条件：
+		 * 測定日時の異なる2件を、新しいデータから順に返す条件を用意し、
+		 * 2件の取得を要求する。
+		 * 	期待：
+		 * 指定件数以内の2件が正しく変換される。
+		 * 検索SQLには新しい日時を優先し、同日時では後から登録されたものを
+		 * 優先する並び順と、件数制限がある。*/
+		
+		when(statement.executeQuery()).thenReturn(rows);
+		when(rows.next()).thenReturn(true, true, false);
+		when(rows.getString("SENSOR_ID")).thenReturn(null, null);
+		when(SensorType.valueOf(rs.getString("SENSOR_TYPE")))
+		.thenReturn(null, null);
+		when(rs.getDouble("SENSOR_VALUE")).thenReturn(null, null);
+		when(rs.getString("UNIT")).thenReturn(null, null);
+		when(rs.getTimestamp("MEASURED_AT").toLocalDateTime())).thenReturn(null, null);
+		
+		int limit = 1000;
+		List<SensorData> acutal = repository.doFindAll(limit);
+		
 	}
 
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T03_02_検索結果ゼロ件() {
-		// TODO（対応するテスト仕様書を参照）：検索結果がない場合に空の一覧となることを確認する。
+		// TODO（対応するテスト仕様書を参照）：
+//		検索結果がない場合に空の一覧となることを確認する。
+		/*条件：
+		 * 検索結果が0件になる条件を用意し、5件の取得を要求する。
+		 * 	期待：
+		 * 空の一覧が返され、異常終了しない。*/
+		
+		
 	}
 
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T03_03_検索時のDB失敗() {
-		// TODO（対応するテスト仕様書を参照）：SQL準備中のDB障害を再現し、適切な例外となることを確認する。
+		// TODO（対応するテスト仕様書を参照）：
+//		SQL準備中のDB障害を再現し、適切な例外となることを確認する。
+		/*条件：
+		 * 検索SQLを準備するときにDBエラーが起きる条件を用意する。
+		 * 期待：
+		 * 	データアクセスの失敗を表す例外が発生し、元のDBエラー情報が保持される。*/
 	}
 
 	@Test
 	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T03_04_検索後に資源解放() {
-		// TODO（対応するテスト仕様書を参照）：検索終了後に結果・SQL・接続の資源が解放されることを確認する。
+		// TODO（対応するテスト仕様書を参照）：
+//		検索終了後に結果・SQL・接続の資源が解放されることを確認する。
+		/*条件：
+		 * 検索でデータを正常に取得する。	
+		 * 期待：
+		 * 検索結果、SQL実行に使った資源、DB接続がすべて解放される。*/
+		
+		
+		
 	}
 }
