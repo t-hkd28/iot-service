@@ -42,7 +42,7 @@ class JdbcSensorDataRepositoryTest {
 
 	@Test
 //	@Disabled("未実装：対応テストケースを完成後に解除")
-	void T02_01_doSave_success() throws SQLException{
+	void T02_01_保存用SQLと値() throws SQLException{
 		// TODO（対応するテスト仕様書を参照）：
 //		1件保存し、テーブル名・項目の順序・値の型・実行回数を確認する。
 		/*T02-01	DB接続と登録処理が成功する条件を準備し、
