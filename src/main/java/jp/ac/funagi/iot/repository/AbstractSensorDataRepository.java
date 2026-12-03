@@ -16,13 +16,13 @@ public abstract class AbstractSensorDataRepository implements SensorDataReposito
     	if(data == null) {
     		throw new IllegalArgumentException("dataが空です。");
     	}
-    	if(data.sensorId() == null && data.sensorId().isEmpty()) {
+    	if(data.sensorId() == null || data.sensorId().isBlank()) {
     		throw new IllegalArgumentException("sensorIdが空、または空白です。");
     	}
     	if(data.sensorType() == null) {
     		throw new IllegalArgumentException("sensorTypeが空です。");
     	}
-    	if(data.unit() == null && data.unit().isEmpty()) {
+    	if(data.unit() == null || data.unit().isBlank()) {
     		throw new IllegalArgumentException("unitが空、または空白です。");
     	}
     	if(data.measuredAt() == null) {
