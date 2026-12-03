@@ -2,21 +2,46 @@ package jp.ac.funagi.iot.resource;
 
 import java.util.List;
 
+import jakarta.inject.Inject;
+import jakarta.ws.rs.ClientErrorException;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+
 import jp.ac.funagi.iot.model.SensorData;
+import jp.ac.funagi.iot.resource.error.ErrorResponse;
 import jp.ac.funagi.iot.service.SensorDataService;
 
 /** 【訓練生実装】GET /api/sensors?limit=100 を提供するRESTリソース。 */
+
+@Path("/api")
+@Produces(MediaType.APPLICATION_JSON)
 public class SensorResource {
 
-    private final SensorDataService service;
+	private final SensorDataService service;
 
-    public SensorResource(SensorDataService service) {
-        this.service = service;
-    }
+	@Inject
+	public SensorResource(SensorDataService service) {
+		this.service = service;
+	}
 
-    public List<SensorData> getSensors(int limit) {
-        // TODO 1: limitが1～1000の範囲外ならHTTP 400を返す。
-        // TODO 2: service.findAll(limit)を呼び出し、正常時はHTTP 200とJSONを返す。
-        throw new UnsupportedOperationException("TODO: REST APIを実装してください");
-    }
+	@GET
+	@Path("/sensors")
+	public List<SensorData> getSensors(int limit) {
+
+		if (limit < 1 || limit > 1000) {
+			ErrorResponse response = new ErrorResponse("1~1000までの数値を半角で入力して下さい");
+
+			Response res = Response
+					.status(Response.Status.BAD_REQUEST)
+					.entity(response)
+					.type(MediaType.APPLICATION_JSON)
+					.build();
+			throw new ClientErrorException(res);
+		}
+
+		return service.findAll(limit);
+	}
 }

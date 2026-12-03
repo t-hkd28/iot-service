@@ -1,12 +1,13 @@
 package jp.ac.funagi.iot.resource;
 
+import jakarta.inject.Inject;
+
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import io.quarkus.test.InjectMock;
 import io.quarkus.test.junit.QuarkusTest;
 import io.quarkus.test.junit.TestProfile;
-import jakarta.inject.Inject;
 import jp.ac.funagi.iot.service.SensorDataService;
 import jp.ac.funagi.iot.support.CsvStorageProfile;
 
