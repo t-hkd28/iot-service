@@ -4,12 +4,13 @@ import java.nio.file.Path;
 
 import javax.sql.DataSource;
 
-import org.eclipse.microprofile.config.inject.ConfigProperty;
-
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Instance;
 import jakarta.enterprise.inject.Produces;
 import jakarta.inject.Inject;
+
+import org.eclipse.microprofile.config.inject.ConfigProperty;
+
 import jp.ac.funagi.iot.config.StorageType;
 
 /** 【訓練生実装】設定値に応じてRepository実装を1つ生成する。 */
@@ -24,12 +25,16 @@ public class RepositoryProducer {
 
     @Inject
     Instance<DataSource> dataSource;
+    
 
     @Produces
     @ApplicationScoped
     public SensorDataRepository createRepository() {
         // TODO: storageTypeがJDBCならJdbcSensorDataRepository、CSVならCsvSensorDataRepositoryを返す。
         // switch式を使うとStorageTypeごとの分岐を整理できる。
-        return new CsvSensorDataRepository(Path.of(csvPath));
+        return switch (storageType) {
+			case JDBC -> new JdbcSensorDataRepository(dataSource.get());
+			case CSV -> new CsvSensorDataRepository(Path.of(csvPath));
+		};
     }
 }
