@@ -1,4 +1,3 @@
--- TODO: SENSOR_DATAテーブル作成用のSQLを作成する。
 -- 実行環境でこのSQLを手動実行しテーブルを作成する。
 CREATE TABLE SENSOR_DATA(
 	ID	NUMBER	 
