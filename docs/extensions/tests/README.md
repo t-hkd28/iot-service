@@ -4,7 +4,7 @@
 
 ## テストの進め方
 
-1. 担当Issueの作業記号（E01～E13）を確認し、下表から該当するテスト仕様書を開く。
+1. 担当Issueの機能記号（指導員準備～F12）を確認し、下表から該当するテスト仕様書を開く。
 2. 担当する機能のテストケースと、影響する現行版の回帰テストを実施する。
 3. テストID・実際の結果・判定（OK／NG／保留）をIssueまたはPRに記録する。NGの場合は修正後に再実施する。
 
@@ -12,22 +12,24 @@
 
 JavaはJUnit 5とMockitoで確認します。CDI管理対象は`@QuarkusTest`を使用し、RESTリソースはメソッドを直接呼び出して確認します。実際のHTTP応答・OracleのSQL・MQTT受信は結合試験で確認します。Web画面はブラウザで確認します。
 
+作業Issueとテスト資料の対応は[作業Issue・テスト資料対応表](Issue対応表.md)で確認できます。
+
 ## テスト仕様書一覧
 
 | 対象 | テスト仕様書 | 対応課題 |
 |---|---|---|
-| センサーデータ保存・取得の共通処理 | [共通Repository](Java_01_共通SensorRepository.md) | E02・E03・E13、回帰 |
-| Oracleでのセンサーデータ保存・検索 | [JDBC Repository](Java_02_JdbcSensorDataRepository.md) | E02・E03・E13、回帰 |
-| センサーデータ検索条件 | [検索条件](Java_03_SensorDataFilter.md) | E02・E03・E13 |
-| センサーデータの登録・取得 | [センサーデータService](Java_04_SensorDataService.md) | E02・E03・E13、回帰 |
-| センサーデータの取得API | [センサーデータResource](Java_05_SensorResource.md) | E02・E03・E13、回帰 |
-| デバイス保存・取得の共通処理 | [共通Device Repository](Java_06_共通DeviceRepository.md) | E08～E12 |
-| Oracleでのデバイス管理 | [JDBC Device Repository](Java_07_JdbcDeviceRepository.md) | E08～E12 |
-| デバイス管理の処理 | [デバイスService](Java_08_DeviceService.md) | E08～E12 |
-| デバイス管理API | [デバイスResource](Java_09_DeviceResource.md) | E08～E12 |
-| 保存方式の選択・共通エラー処理 | [保存方式・エラー処理](Java_10_RepositoryProducer_例外.md) | E01・E08、回帰 |
-| 一覧・グラフ・デバイス管理画面 | [Web画面](Web_01_画面とAPI.md) | E02～E13、回帰 |
-| Oracle・HTTP・MQTTの実動作 | [結合試験](結合試験_Oracle_HTTP_MQTT.md) | E01～E13、回帰 |
+| センサーデータ保存・取得の共通処理 | [共通Repository](Java_01_共通SensorRepository.md) | F01・F02・F12、回帰 |
+| Oracleでのセンサーデータ保存・検索 | [JDBC Repository](Java_02_JdbcSensorDataRepository.md) | F01・F02・F12、回帰 |
+| センサーデータ検索条件 | [検索条件](Java_03_SensorDataFilter.md) | F01・F02・F12 |
+| センサーデータの登録・取得 | [センサーデータService](Java_04_SensorDataService.md) | F01・F02・F12、回帰 |
+| センサーデータの取得API | [センサーデータResource](Java_05_SensorResource.md) | F01・F02・F12、回帰 |
+| デバイス保存・取得の共通処理 | [共通Device Repository](Java_06_共通DeviceRepository.md) | F07～F11 |
+| Oracleでのデバイス管理 | [JDBC Device Repository](Java_07_JdbcDeviceRepository.md) | F07～F11 |
+| デバイス管理の処理 | [デバイスService](Java_08_DeviceService.md) | F07～F11 |
+| デバイス管理API | [デバイスResource](Java_09_DeviceResource.md) | F07～F11 |
+| 保存方式の選択・共通エラー処理 | [保存方式・エラー処理](Java_10_RepositoryProducer_例外.md) | 指導員準備・F07、回帰 |
+| 一覧・グラフ・デバイス管理画面 | [Web画面](Web_01_画面とAPI.md) | F01～F12、回帰 |
+| Oracle・HTTP・MQTTの実動作 | [結合試験](結合試験_Oracle_HTTP_MQTT.md) | 指導員準備～F12、回帰 |
 
 ## テスト結果の記録
 

@@ -6,20 +6,20 @@
 
 | テストID | 操作・条件 | 期待結果 | 対応課題 |
 |---|---|---|---|
-| JDR-01 | 設置場所一覧取得：2件／0件 | ID・名称を正しく変換、空リスト | E08 |
-| JDR-02 | 一覧取得：2件／0件 | 場所名・説明を含めて変換、ID順SQLを使用 | E08 |
-| JDR-03 | ID指定による取得：存在する／存在しない | デバイス情報／nullを返す | E09 |
-| JDR-04 | insert正常 | 4項目を設定、executeUpdate1回 | E08 |
-| JDR-05 | insertでORA-00001／ORA-02291 | 状態に関するエラー／IllegalArgumentExceptionに変換 | E08 |
-| JDR-06 | update正常：対象あり／対象なし | executeUpdate件数が1ならtrue、0ならfalse | E10 |
-| JDR-07 | delete正常：対象あり／対象なし | executeUpdate件数が1ならtrue、0ならfalse | E11 |
-| JDR-08 | deleteでORA-02292 | 状態に関するエラー（割当解除を促す） | E11 |
-| JDR-09 | 割当済みセンサー一覧取得：2件／0件 | IDリスト／空リスト | E12 |
-| JDR-10 | assign正常 | センサー識別子、deviceIdの順に設定してINSERT | E12 |
-| JDR-11 | assignでORA-00001／ORA-02291 | 状態に関するエラー／入力値のエラー | E12 |
-| JDR-12 | 割当解除：対象あり／対象なし | 削除件数1ならtrue、0ならfalse | E12 |
-| JDR-13 | 各操作のSQLException（接続／SQL実行／読取） | 適切なRepositoryException、原因を保持 | E08～E12 |
-| JDR-14 | 各操作のJDBC資源解放 | DB接続・SQL実行処理・ResultSetを閉じる | E08～E12 |
+| JDR-01 | 設置場所一覧取得：2件／0件 | ID・名称を正しく変換、空リスト | F07 |
+| JDR-02 | 一覧取得：2件／0件 | 場所名・説明を含めて変換、ID順SQLを使用 | F07 |
+| JDR-03 | ID指定による取得：存在する／存在しない | デバイス情報／nullを返す | F08 |
+| JDR-04 | insert正常 | 4項目を設定、executeUpdate1回 | F07 |
+| JDR-05 | insertでORA-00001／ORA-02291 | 状態に関するエラー／IllegalArgumentExceptionに変換 | F07 |
+| JDR-06 | update正常：対象あり／対象なし | executeUpdate件数が1ならtrue、0ならfalse | F09 |
+| JDR-07 | delete正常：対象あり／対象なし | executeUpdate件数が1ならtrue、0ならfalse | F10 |
+| JDR-08 | deleteでORA-02292 | 状態に関するエラー（割当解除を促す） | F10 |
+| JDR-09 | 割当済みセンサー一覧取得：2件／0件 | IDリスト／空リスト | F11 |
+| JDR-10 | assign正常 | センサー識別子、deviceIdの順に設定してINSERT | F11 |
+| JDR-11 | assignでORA-00001／ORA-02291 | 状態に関するエラー／入力値のエラー | F11 |
+| JDR-12 | 割当解除：対象あり／対象なし | 削除件数1ならtrue、0ならfalse | F11 |
+| JDR-13 | 各操作のSQLException（接続／SQL実行／読取） | 適切なRepositoryException、原因を保持 | F07～F11 |
+| JDR-14 | 各操作のJDBC資源解放 | DB接続・SQL実行処理・ResultSetを閉じる | F07～F11 |
 
 ## 補足
 
