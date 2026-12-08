@@ -26,12 +26,10 @@ public class RepositoryProducer {
     @Inject
     Instance<DataSource> dataSource;
     
-
+    
     @Produces
     @ApplicationScoped
     public SensorDataRepository createRepository() {
-        // TODO: storageTypeがJDBCならJdbcSensorDataRepository、CSVならCsvSensorDataRepositoryを返す。
-        // switch式を使うとStorageTypeごとの分岐を整理できる。
         return switch (storageType) {
 			case JDBC -> new JdbcSensorDataRepository(dataSource.get());
 			case CSV -> new CsvSensorDataRepository(Path.of(csvPath));
