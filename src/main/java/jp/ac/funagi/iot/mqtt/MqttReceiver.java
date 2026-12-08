@@ -1,8 +1,12 @@
 package jp.ac.funagi.iot.mqtt;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.eclipse.paho.client.mqttv3.MqttException;
 
 import jp.ac.funagi.iot.service.SensorDataService;
@@ -18,6 +22,7 @@ public class MqttReceiver {
     private MqttClient client;
     private ExecutorService executor;
 
+
     public MqttReceiver(String brokerUrl, String topic, String clientId, int qos, SensorDataService service) {
         this.brokerUrl = brokerUrl;
         this.topic = topic;
@@ -27,16 +32,57 @@ public class MqttReceiver {
     }
 
     public void start() throws MqttException {
-        // TODO 1: newSingleThreadExecutorで保存処理用Executorを用意する。
-        // TODO 2: MqttClientを生成し、ブローカーへ接続する。
-        // TODO 3: topicをsubscribeし、受信コールバックを登録する。
-        // TODO 4: コールバック内ではJSON文字列化とexecutor.submitだけを行う。
-        // TODO 5: submitされたタスクからservice.register(json)を呼び出す。
-        throw new UnsupportedOperationException("TODO: MQTT接続・購読・非同期保存を実装してください");
+        // 保存処理用Executorを用意する。
+    	executor = Executors.newSingleThreadExecutor();
+    	
+        // MqttClientを生成し、ブローカーへ接続する。
+    	client = new MqttClient(brokerUrl, clientId);
+    	MqttConnectOptions options = new MqttConnectOptions();
+    	// 継続データ取得のためCleanSessionをfalseにしてみる
+    	options.setCleanSession(false);
+    	options.setAutomaticReconnect(true);
+    	client.connect(options);
+    	
+        // topicをsubscribeし、受信コールバックを登録する。
+    	client.subscribe(topic, qos, (topic, message) -> {
+    		
+            // コールバック内ではJSON文字列化とexecutor.submitだけを行う。
+    		byte[] jsonBytes = message.getPayload();
+    		String json = new String(jsonBytes, StandardCharsets.UTF_8);
+    		
+    		executor.submit(() -> {
+    			try {
+    		        // submitされたタスクからservice.register(json)を呼び出す。
+					service.register(json);
+				} catch (IOException e) {
+					// 例外を握りつぶす。
+					e.printStackTrace();
+				}
+    		});
+    	});
     }
 
     public void stop() throws MqttException {
-        // TODO: 接続中ならdisconnect、clientをclose、executorをshutdownする。
-        throw new UnsupportedOperationException("TODO: MQTTとExecutorの終了処理を実装してください");
+    	if (client != null) {
+			if (client.isConnected()) {
+				try {
+			        // 接続中ならdisconnect
+					client.disconnect();
+				} catch (MqttException e) {
+					e.printStackTrace();
+				}
+			}
+			try {
+				// clientをclose
+				client.close();
+			} catch (MqttException e) {
+				e.printStackTrace();
+			}
+		}
+    	if (executor != null) {
+    		// executorをshutdown
+        	executor.shutdown();
+		}
+
     }
 }
