@@ -52,9 +52,6 @@ public class JdbcSensorDataRepository extends AbstractSensorDataRepository {
 	@Override
 	protected List<SensorData> doFindAll(int limit)
 	{
-		// TODO: 測定日時の降順で最大limit件をSELECTする。
-		// TODO: ResultSetの各行をSensorDataに変換してListで返す。
-		
 		List<SensorData> dataList = new ArrayList<>();
 		String sql = 
 				"SELECT * FROM "
