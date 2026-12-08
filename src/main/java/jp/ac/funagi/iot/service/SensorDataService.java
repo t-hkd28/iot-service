@@ -24,15 +24,23 @@ public class SensorDataService {
         this.objectMapper = objectMapper;
     }
 
-    /** TODO 1: JSONをSensorDataに変換し、Repositoryへ保存する。 */
+    /**
+     * JSONをSensorDataに変換し、Repositoryへ保存する
+     * @param json
+     * @throws IOException
+     */
     public void register(String json) throws IOException {
-//    	throw new UnsupportedOperationException("TODO: JSONの解析と保存を実装してください");
+    	/*JSONの解析と保存*/
     	repository.save(objectMapper.readValue(json, SensorData.class));
     }
 
-    /** TODO 2: Repositoryからデータを取得して呼び出し元へ返す。 */
+    /**
+     * Repositoryからデータを取得して呼び出し元へ返す
+     * @param limit
+     * @return センサーデータの一覧
+     */
     public List<SensorData> findAll(int limit) {
-//    	throw new UnsupportedOperationException("TODO: センサーデータ一覧の取得を実装してください");
+    	/*センサーデータ一覧の取得*/
     	// 委譲メソッドとして、他のメソッドにある処理を使う
     	return repository.findAll(limit);
     }

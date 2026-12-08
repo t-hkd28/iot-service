@@ -29,10 +29,12 @@ class SensorDataServiceTest {
 	@InjectMock
 	SensorDataRepository repository;
 
+	/**
+	 * 正しいJSONが1件のデータに変換され、保存へ渡されることを確認するテスト
+	 * @throws IOException
+	 */
 	@Test
-	//	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T04_01_正常JSON登録() throws IOException {
-		// TODO（対応するテスト仕様書を参照）：正しいJSONが1件のデータに変換され、保存へ渡されることを確認する。
 		// 準備
 		String json = """
 				{
@@ -51,10 +53,12 @@ class SensorDataServiceTest {
 		verify(repository).save(expected);
 	}
 
+	/**
+	 * 不正なJSONが保存されず、解析失敗を通知することを確認するテスト
+	 * @throws IOException
+	 */
 	@Test
-	//	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T04_02_不正JSON() throws IOException {
-		// TODO（対応するテスト仕様書を参照）：不正なJSONが保存されず、解析失敗を通知することを確認する。
 		// 準備
 		String json = """
 				{
@@ -67,16 +71,17 @@ class SensorDataServiceTest {
 				""";
 
 		// 実行と検証 
-		// 指定したエラーでthrowsされるかを確かめる、この処理が
+		/*指定したエラーでthrowsされるかを確かめる () -> この処理*/
 		assertThrows(IOException.class, () -> service.register(json));
-		// repository が一回も使われていないかを確かめる
+		/*repository が一回も使われていないかを確かめる*/
 		verifyNoInteractions(repository);
 	}
 
+	/**
+	 * 指定件数で保存先へ問い合わせ、取得した一覧が返ることを確認するテスト
+	 */
 	@Test
-	//	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T04_03_一覧の委譲() {
-		// TODO（対応するテスト仕様書を参照）：指定件数で保存先へ問い合わせ、取得した一覧が返ることを確認する。
 		SensorData expected = new SensorData("TRAIN-01", SensorType.TEMPERATURE, 23.5, "C",
 				LocalDateTime.of(2026, 11, 20, 10, 0, 0));
 		List<SensorData> list = new ArrayList<SensorData>();
@@ -87,7 +92,7 @@ class SensorDataServiceTest {
 		List<SensorData> answer = service.findAll(7);
 
 		verify(repository).findAll(7);
-		// 準備しておいたデータで、きちんと帰ってきているか
+		// 準備しておいたデータで、きちんと返ってきているか
 		assertEquals(list, answer);
 	}
 }
