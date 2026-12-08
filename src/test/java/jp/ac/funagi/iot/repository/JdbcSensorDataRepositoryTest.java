@@ -40,80 +40,71 @@ class JdbcSensorDataRepositoryTest {
 		repository = new JdbcSensorDataRepository(source);
 	}
 
+	/**
+	 * T02-01	DB接続と登録処理が成功する条件を準備し、
+	 * 温度23.5・識別子「TRAIN-01」・単位「C」・2026年11月20日10時のデータを1件保存する。
+	 * センサーデータ表に5項目を登録するSQLが準備され、各項目の値が正しい順序と型で設定され、登録処理が1回実行される。
+	 * @throws SQLException
+	 */
 	@Test
-//	@Disabled("未実装：対応テストケースを完成後に解除")
-	void T02_01_保存用SQLと値() throws SQLException{
-		// TODO（対応するテスト仕様書を参照）：
-//		1件保存し、テーブル名・項目の順序・値の型・実行回数を確認する。
-		/*T02-01	DB接続と登録処理が成功する条件を準備し、
-		 * 温度23.5・識別子「TRAIN-01」・単位「C」・2026年11月20日10時の
-		 * データを1件保存する。
-		 * 	センサーデータ表に5項目を登録するSQLが準備され、
-		 * 各項目の値が正しい順序と型で設定され、登録処理が1回実行される。*/
-		
-		SensorData data
-		= new SensorData(
-				"TRAIN-01", SensorType.TEMPERATURE, 23.5, "C", 
+	void T02_01_保存用SQLと値() throws SQLException {
+
+		SensorData data = new SensorData(
+				"TRAIN-01", SensorType.TEMPERATURE, 23.5, "C",
 				LocalDateTime.parse("2026-11-20T10:00:00"));
-		
+
 		repository.doSave(data);
-		
-		verify(connection).prepareStatement( 
+
+		verify(connection).prepareStatement(
 				"INSERT INTO sensor_data("
-				+ "sensor_id, sensor_type, sensor_value, unit, measured_at"
-				+ ") VALUES(?, ?, ?, ?, ?)");
+						+ "sensor_id, sensor_type, sensor_value, unit, measured_at"
+						+ ") VALUES(?, ?, ?, ?, ?)");
 		verify(statement).setString(1, data.sensorId());
 		verify(statement).setString(2, data.sensorType().name());
 		verify(statement).setDouble(3, data.value());
 		verify(statement).setString(4, data.unit());
 		verify(statement).setTimestamp(5, Timestamp.valueOf(data.measuredAt()));
 		verify(statement).executeUpdate();
-		
+
 	}
 
+	/**
+	 * T02-02	正常なデータ1件を登録する。
+	 * 登録処理の終了後、SQL実行に使った資源とDB接続がそれぞれ解放される。
+	 * @throws SQLException
+	 */
 	@Test
-//	@Disabled("未実装：対応テストケースを完成後に解除")
 	void T02_02_保存後に資源解放() throws SQLException {
-		// TODO（対応するテスト仕様書を参照）：
-//		データ登録後に接続・SQL操作用の資源が解放されることを確認する。
-		/*T02-02	正常なデータ1件を登録する。
-		 * 	登録処理の終了後、SQL実行に使った資源とDB接続がそれぞれ解放される。*/
-	
-		SensorData data
-		= new SensorData(
-				"TRAIN-01", SensorType.TEMPERATURE, 23.5, "C", 
+
+		SensorData data = new SensorData(
+				"TRAIN-01", SensorType.TEMPERATURE, 23.5, "C",
 				LocalDateTime.parse("2026-11-20T10:00:00"));
-		
+
 		repository.doSave(data);
-		
+
 		verify(statement).close();
 		verify(connection).close();
 	}
 
+	/**
+	 * T02-03	DB接続を開始できない条件を用意して保存を試みる。
+	 * 	データアクセスの失敗を表す例外が発生し、元のDB接続エラーの情報が保持される。
+	 * @throws SQLException
+	 */
 	@Test
-//	@Disabled("未実装：対応テストケースを完成後に解除")
-	void T02_03_接続失敗の例外変換() 
-			throws RepositoryException, SQLException 
-	{
-		// TODO（対応するテスト仕様書を参照）：
-//		DB接続失敗を再現し、原因情報を失わずに例外が通知されることを確認する。
-		/*T02-03	DB接続を開始できない条件を用意して保存を試みる。
-		 * 	データアクセスの失敗を表す例外が発生し、元のDB接続エラーの情報が
-		 * 保持される。*/
-		
-		when(statement.executeUpdate())
-		.thenThrow(new SQLException());
-		
-		SensorData data
-		= new SensorData(
-				"TRAIN-01", SensorType.TEMPERATURE, 23.5, "C", 
+	void T02_03_接続失敗の例外変換() throws SQLException {
+
+		SQLException expected = new SQLException();
+		when(source.getConnection()).thenThrow(expected);
+
+		SensorData data = new SensorData(
+				"TRAIN-01", SensorType.TEMPERATURE, 23.5, "C",
 				LocalDateTime.parse("2026-11-20T10:00:00"));
-		
-		RepositoryException ex =
-		assertThrows(RepositoryException.class,
-				()->repository.doSave(data));
-		
-		assertInstanceOf(SQLException.class ,ex.getCause());
+
+		RepositoryException actual = assertThrows(RepositoryException.class,
+				() -> repository.doSave(data));
+
+		assertSame(expected, actual.getCause());
 	}
 
 	@Test
