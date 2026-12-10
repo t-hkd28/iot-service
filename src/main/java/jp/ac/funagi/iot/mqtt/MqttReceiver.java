@@ -37,7 +37,6 @@ public class MqttReceiver {
     	
         // MqttClientを生成し、ブローカーへ接続する。
     	try {
-    		
 			client = new MqttClient(brokerUrl, clientId);
 		} catch (MqttException e) {
 			// 起動失敗：start() 内で停止処理を試し、例外を再送出
