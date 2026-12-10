@@ -6,31 +6,29 @@ import static org.mockito.Mockito.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import jakarta.inject.Inject;
 import jakarta.ws.rs.ClientErrorException;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import io.quarkus.test.InjectMock;
+import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.junit.TestProfile;
 import jp.ac.funagi.iot.model.SensorData;
 import jp.ac.funagi.iot.model.SensorType;
 import jp.ac.funagi.iot.resource.error.ErrorResponse;
 import jp.ac.funagi.iot.service.SensorDataService;
+import jp.ac.funagi.iot.support.CsvStorageProfile;
 
 /** ResourceはCDIから取得して直接メソッドを呼ぶ。HTTPを送信しない。 */
-//@QuarkusTest
-//@TestProfile(CsvStorageProfile.class)
+@QuarkusTest
+@TestProfile(CsvStorageProfile.class)
 class SensorResourceTest {
-//	@Inject
-SensorResource resource;
-//	@InjectMock
-SensorDataService service;
+	@Inject
+	SensorResource resource;
+	@InjectMock
+	SensorDataService service;
 	
-	@BeforeEach
-	void prepare() {
-		service = mock(SensorDataService.class);
-		resource = new SensorResource(service);
-		
-	}
 
 	@Test
 	void T06_01_件数1の取得() {
