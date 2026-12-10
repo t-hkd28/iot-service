@@ -90,24 +90,3 @@ public class JdbcSensorDataRepository extends AbstractSensorDataRepository {
 		return dataList;
 	}
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

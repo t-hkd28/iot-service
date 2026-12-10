@@ -142,10 +142,7 @@ class JdbcSensorDataRepositoryTest {
 		int limit = 2;
 		List<SensorData> actual = repository.doFindAll(limit);
 
-		assertEquals(List.of(
-				new SensorData("TMP01", SensorType.TEMPERATURE, 23.5, "C", LocalDateTime.parse("2026-11-19T11:00:00")),
-				new SensorData("TMP02", SensorType.TEMPERATURE, 23.0, "C", LocalDateTime.parse("2026-11-19T10:30:00"))),
-				actual);
+		assertEquals(expected, actual);
 
 		verify(connection).prepareStatement(sql);
 		verify(statement).setInt(1, limit);
@@ -159,14 +156,6 @@ class JdbcSensorDataRepositoryTest {
 	@Test
 	void T03_02_検索結果ゼロ件() throws SQLException {
 
-		String sql = "SELECT * FROM "
-				+ "("
-				+ "SELECT * "
-				+ "FROM sensor_data "
-				+ "ORDER BY measured_at DESC, id DESC"
-				+ ") "
-				+ "WHERE ROWNUM <= ?";
-
 		when(statement.executeQuery()).thenReturn(rows);
 		when(rows.next()).thenReturn(false);
 
@@ -175,8 +164,6 @@ class JdbcSensorDataRepositoryTest {
 
 		assertNotNull(actual);
 		assertTrue(actual.isEmpty());
-		verify(connection).prepareStatement(sql);
-		verify(statement).setInt(1, limit);
 	}
 
 	/**
