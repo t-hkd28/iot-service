@@ -20,17 +20,19 @@ async function loadSensors() {
 	}
 
 	// データ取得中であることをメッセージに表示、
-	message.textContent = "データを取得中です。";
+	showMessage("データを取得中です。", false);
 	// 取得ボタンを一時的に無効
 	submitBtn.disabled = true;
 
     try {
         // SensorApi.getSensors()を呼び出してデータを取得し、
         // 取得したデータを displaySensors() に渡す。
-		const data = SensorApi.getSensors();
-		displaySensors(data);
+		const data = await SensorApi.getSensors(limit);
+//		console.log(data);
         // 正常に取得できたことをメッセージに表示する。
 		showMessage("データを取得しました。", false);
+		
+		displaySensors(data);
 
     } catch (error) {
         // 取得件数を0にし、表の内容を空にする。
@@ -49,7 +51,7 @@ async function loadSensors() {
 // 取得したデータを表に表示する。
 function displaySensors(sensors) {
     // 取得件数を画面に表示する。
-	count.textContent = limit;
+	count.textContent = sensors.length;
     // 表の既存の行を削除する。
 	sensorList.replaceChildren();
     // データが0件の場合は「データはありません。」と表示する。
@@ -57,7 +59,11 @@ function displaySensors(sensors) {
 		message.textContent = "データはありません。"
     // それ以外の場合は、各センサー情報を表の行として追加する。
 	} else {
-		
+//		for (/* 一行分にするための条件 */) {
+			for (let i = 0; i < sensors.length; i++) {
+				addCellRow(sensors[i].sensorId);
+			}
+//		}
 	}
 }
 
@@ -65,10 +71,22 @@ function displaySensors(sensors) {
 function addCellRow(values, columnCount = values.length) {
     // TODO 7:
     // tr要素を作成する。
-    // valuesの各値についてtd要素を作成し、セルに値を設定する。
-    // セルへの値の設定には textContent を使う。
-    // valuesが1件だけの場合は、そのセルのcolSpanをcolumnCountにする。
+	const row = document.createElement('tr');
+    // valuesの各値について
+	for(let i = 0; i < values.length; i++) {
+		// td要素を作成し、セルに値を設定する。
+		const cell = document.createElement('td');
+    	// セルへの値の設定には textContent を使う。
+		cell.textContent = values[i];
+		console.log(values[i]);
+    	// valuesが1件だけの場合は、そのセルのcolSpanをcolumnCountにする。
+		if(values === 1) {
+			cell.colSpan = columnCount;
+		}
+		row.appendChild(cell);
+	}
     // 作成した行を sensorList に追加する。
+	sensorList.appendChild(row);
 }
 
 // 画面上部のメッセージを表示する。
