@@ -7,6 +7,7 @@ import jakarta.ws.rs.ClientErrorException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -29,7 +30,8 @@ public class SensorResource {
 
 	@GET
 	@Path("/sensors")
-	public List<SensorData> getSensors(int limit) {
+	
+	public List<SensorData> getSensors(@QueryParam("limit") int limit) {
 
 		if (limit < 1 || limit > 1000) {
 			ErrorResponse response = new ErrorResponse("1~1000までの数値を半角で入力して下さい");
