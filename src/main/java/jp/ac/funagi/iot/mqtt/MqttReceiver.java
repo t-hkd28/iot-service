@@ -35,36 +35,18 @@ public class MqttReceiver {
         // 保存処理用Executorを用意する。
     	executor = Executors.newSingleThreadExecutor();
     	
-        // MqttClientを生成し、ブローカーへ接続する。
     	try {
+    		// MqttClientを生成し、ブローカーへ接続する。
 			client = new MqttClient(brokerUrl, clientId);
-		} catch (MqttException e) {
-			// 起動失敗：start() 内で停止処理を試し、例外を再送出
-			try {
-				stop();
-			} catch (MqttException e1) {
-				e.addSuppressed(e1);
-			}
-			throw e;
-		}
-    	MqttConnectOptions options = new MqttConnectOptions();
-    	// 継続データ取得のためCleanSessionをfalseにしてみる
-    	options.setCleanSession(false);
-    	options.setAutomaticReconnect(true);
-    	try {
+
+	    	MqttConnectOptions options = new MqttConnectOptions();
+	    	// 継続データ取得のためCleanSessionをfalseにしてみる
+	    	options.setCleanSession(false);
+	    	options.setAutomaticReconnect(true);
+   
 			client.connect(options);
-		} catch (MqttException e) {
-			// 起動失敗：start() 内で停止処理を試し、例外を再送出
-			try {
-				stop();
-			} catch (MqttException e1) {
-				e.addSuppressed(e1);
-			}
-			throw e;
-		}
     	
-        // topicをsubscribeし、受信コールバックを登録する。
-    	try {
+			// topicをsubscribeし、受信コールバックを登録する。
 			client.subscribe(topic, qos, (topic, message) -> {
 				
 			    // コールバック内ではJSON文字列化とexecutor.submitだけを行う。
