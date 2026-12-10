@@ -12,7 +12,6 @@ public abstract class AbstractSensorDataRepository implements SensorDataReposito
 
     @Override
     public final void save(SensorData data) {
-        // TODO 1: sensorId、sensorType、unit、measuredAtが空でないか検証する。
     	if(data == null) {
     		throw new IllegalArgumentException("dataが空です。");
     	}
@@ -33,8 +32,7 @@ public abstract class AbstractSensorDataRepository implements SensorDataReposito
 
     @Override
     public final List<SensorData> findAll(int limit) {
-        // TODO 2: limitが1～1000の範囲か検証する。
-    	if(limit < 1 && limit > 1000) {
+    	if(limit < 1 || limit > 1000) {
     		throw new IllegalArgumentException("limitが1～1000の範囲ではありません。");
     	}
         return List.copyOf(doFindAll(limit));
