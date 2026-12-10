@@ -2,7 +2,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>jp.ac.funagi</groupId>
     <artifactId>iot-service</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <packaging>quarkus</packaging>
 
     <properties>
@@ -14,6 +14,8 @@
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.version>3.40.1.1</quarkus.platform.version>
         <skipITs>true</skipITs>
+        <!-- 初期配布時の通常実行では、未実装機能のテストを実行しない -->
+        <test.excludedGroups>extension</test.excludedGroups>
         <surefire-plugin.version>3.5.6</surefire-plugin.version>
     </properties>
 
@@ -90,6 +92,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire-plugin.version}</version>
                 <configuration>
+                    <excludedGroups>${test.excludedGroups}</excludedGroups>
                     <argLine>@{argLine}</argLine>
                     <systemPropertyVariables>
                         <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>

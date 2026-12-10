@@ -5,4 +5,5 @@ package jp.ac.funagi.iot.resource.error;
  *
  * @param message エラーの概要を表す文字列
  */
-public record ErrorResponse(String message) {}
+public record ErrorResponse(String message) {
+}

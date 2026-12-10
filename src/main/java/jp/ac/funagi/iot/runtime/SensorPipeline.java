@@ -19,61 +19,68 @@ import jp.ac.funagi.iot.service.SensorDataService;
 @ApplicationScoped
 public class SensorPipeline {
 
-    @ConfigProperty(name = "mqtt.broker-url")
-    String brokerUrl;
+	/** MQTTブローカーの接続先。 */
+	@ConfigProperty(name = "mqtt.broker-url")
+	String brokerUrl;
 
-    @ConfigProperty(name = "mqtt.topic")
-    String topic;
+	/** 購読するMQTTトピック。 */
+	@ConfigProperty(name = "mqtt.topic")
+	String topic;
 
-    @ConfigProperty(name = "mqtt.client-id")
-    String clientId;
+	/** MQTTクライアントID。 */
+	@ConfigProperty(name = "mqtt.client-id")
+	String clientId;
 
-    @ConfigProperty(name = "mqtt.qos")
-    int qos;
+	/** MQTT通信のQoS。 */
+	@ConfigProperty(name = "mqtt.qos")
+	int qos;
 
-    @ConfigProperty(name = "app.mqtt.enabled")
-    boolean mqttEnabled;
+	/** MQTT受信の有効・無効。 */
+	@ConfigProperty(name = "app.mqtt.enabled")
+	boolean mqttEnabled;
 
-    @Inject
-    SensorDataService service;
+	/** 処理を委譲するサービス。 */
+	@Inject
+	SensorDataService service;
 
-    private MqttReceiver receiver;
+	/** MQTT受信処理を管理するクラス。 */
+	private MqttReceiver receiver;
 
-    /**
-     * Quarkus起動イベントを受けてMQTT受信を開始する。
-     *
-     * @param event Quarkusの起動イベント
-     */
-    void onStart(@Observes StartupEvent event) {
-    	if (!mqttEnabled) {
-    		return;
-    	}
+	/**
+	 * Quarkus起動イベントを受けてMQTT受信を開始する。
+	 *
+	 * @param event Quarkusの起動イベント
+	 */
+	void onStart(@Observes StartupEvent event) {
+		if (!mqttEnabled) {
+			return;
+		}
 
-        // 設定値とCDI管理下のサービスを受信クラスに渡す。
-        receiver = new MqttReceiver(brokerUrl, topic, clientId, qos, service);
-        try {
-            receiver.start();
-        } catch (Exception e) {
-            throw new IllegalStateException("MQTT受信の起動に失敗しました", e);
-        }
-    }
+		// 設定値とCDI管理下のサービスを受信クラスに渡す。
+		receiver = new MqttReceiver(brokerUrl, topic, clientId, qos, service);
+		try {
+			receiver.start();
+		} catch (Exception e) {
+			throw new IllegalStateException("MQTT受信の起動に失敗しました", e);
+		}
+	}
 
-    /**
-     * Quarkus終了イベントを受けてMQTT接続とExecutorを停止する。
-     *
-     * @param event Quarkusの終了イベント
-     */
-    void onStop(@Observes ShutdownEvent event) {
-    	if (!mqttEnabled) {
-    		return;
-    	}
+	/**
+	 * Quarkus終了イベントを受けてMQTT接続とExecutorを停止する。
+	 *
+	 * @param event Quarkusの終了イベント
+	 */
+	void onStop(@Observes ShutdownEvent event) {
+		if (!mqttEnabled) {
+			return;
+		}
 
-        if (receiver != null) {
-            try {
-                receiver.stop();
-            } catch (Exception e) {
-                throw new IllegalStateException("MQTT受信の停止に失敗しました", e);
-            }
-        }
-    }
+		if (receiver != null) {
+			try {
+				receiver.stop();
+			} catch (Exception e) {
+				throw new IllegalStateException("MQTT受信の停止に失敗しました", e);
+			}
+		}
+	}
 }

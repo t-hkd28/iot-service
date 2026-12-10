@@ -12,8 +12,9 @@ import java.time.LocalDateTime;
  * @param measuredAt 測定日時
  */
 public record SensorData(
-        String sensorId,
-        SensorType sensorType,
-        double value,
-        String unit,
-        LocalDateTime measuredAt) {}
+		String sensorId,
+		SensorType sensorType,
+		double value,
+		String unit,
+		LocalDateTime measuredAt) {
+}

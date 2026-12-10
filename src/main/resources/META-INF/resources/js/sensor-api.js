@@ -6,21 +6,17 @@
  * @throws {Error} サーバーエラーやデータ形式の不正が発生した場合
  */
 export async function getSensors(limit) {
-    // TODO 1:
-    // fetch()を使って、次のURLにGETリクエストを送信する。
-    // /api/sensors?limit=取得件数
-    // レスポンスを変数 response に代入する。
+    const response = await fetch(`/api/sensors?limit=${limit}`);
 
-    // TODO 2:
-    // response.ok が false の場合は、HTTPステータスコードを含む
-    // エラーメッセージを持つ Error を throw する。
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(`サーバーエラー（HTTP ${response.status} ${response.statusText}: ${error.message}）`);
+    }
 
-    // TODO 3:
-    // response.json() でレスポンス本文をJSONとして読み込む。
+    const sensors = await response.json();
+    if (!Array.isArray(sensors)) {
+        throw new Error('サーバーから正しい形式のデータが返されませんでした。');
+    }
 
-    // TODO 4:
-    // 取得したデータが配列でなければ Error を throw する。
-
-    // TODO 5:
-    // 取得したセンサーデータの配列を return する。
+    return sensors;
 }

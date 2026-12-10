@@ -7,6 +7,6 @@ package jp.ac.funagi.iot.config;
 public enum StorageType {
 	/** リレーショナルデータベースにJDBCで保存する。 */
 	JDBC,
-	/** CSVファイルに保存する。 */
+	/** CSV保存方式（現在は非対応）。 */
 	CSV
 }
