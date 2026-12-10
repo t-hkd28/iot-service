@@ -101,14 +101,10 @@ public class MqttReceiver {
    					client.disconnect();
     			}
     		}
-    	} catch (MqttException e) {
-    		throw e;
     	} finally {
     		try {
     			// clientをclose
     			client.close();
-    		} catch (MqttException e) {
-    			throw e;
     		} finally {
     			if (executor != null) {
     				// executorをshutdown
