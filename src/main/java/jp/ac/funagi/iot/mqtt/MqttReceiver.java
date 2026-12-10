@@ -36,53 +36,85 @@ public class MqttReceiver {
     	executor = Executors.newSingleThreadExecutor();
     	
         // MqttClientを生成し、ブローカーへ接続する。
-    	client = new MqttClient(brokerUrl, clientId);
+    	try {
+    		
+			client = new MqttClient(brokerUrl, clientId);
+		} catch (MqttException e) {
+			// 起動失敗：start() 内で停止処理を試し、例外を再送出
+			try {
+				stop();
+			} catch (MqttException e1) {
+				e.addSuppressed(e1);
+			}
+			throw e;
+		}
     	MqttConnectOptions options = new MqttConnectOptions();
     	// 継続データ取得のためCleanSessionをfalseにしてみる
     	options.setCleanSession(false);
     	options.setAutomaticReconnect(true);
-    	client.connect(options);
+    	try {
+			client.connect(options);
+		} catch (MqttException e) {
+			// 起動失敗：start() 内で停止処理を試し、例外を再送出
+			try {
+				stop();
+			} catch (MqttException e1) {
+				e.addSuppressed(e1);
+			}
+			throw e;
+		}
     	
         // topicをsubscribeし、受信コールバックを登録する。
-    	client.subscribe(topic, qos, (topic, message) -> {
-    		
-            // コールバック内ではJSON文字列化とexecutor.submitだけを行う。
-    		byte[] jsonBytes = message.getPayload();
-    		String json = new String(jsonBytes, StandardCharsets.UTF_8);
-    		
-    		executor.submit(() -> {
-    			try {
-    		        // submitされたタスクからservice.register(json)を呼び出す。
-					service.register(json);
-				} catch (IOException e) {
-					// 例外を握りつぶす。
-					e.printStackTrace();
-				}
-    		});
-    	});
+    	try {
+			client.subscribe(topic, qos, (topic, message) -> {
+				
+			    // コールバック内ではJSON文字列化とexecutor.submitだけを行う。
+				byte[] jsonBytes = message.getPayload();
+				String json = new String(jsonBytes, StandardCharsets.UTF_8);
+				
+				executor.submit(() -> {
+					try {
+				        // submitされたタスクからservice.register(json)を呼び出す。
+						service.register(json);
+					} catch (IOException e) {
+						// 例外を確認
+						e.printStackTrace();
+					}
+				});
+			});
+		} catch (MqttException e) {
+			// 起動失敗：start() 内で停止処理を試し、例外を再送出
+			try {
+				stop();
+			} catch (MqttException e1) {
+				e.addSuppressed(e1);
+			}
+			throw e;
+		}
     }
 
     public void stop() throws MqttException {
-    	if (client != null) {
-			if (client.isConnected()) {
-				try {
-			        // 接続中ならdisconnect
-					client.disconnect();
-				} catch (MqttException e) {
-					e.printStackTrace();
-				}
-			}
-			try {
-				// clientをclose
-				client.close();
-			} catch (MqttException e) {
-				e.printStackTrace();
-			}
-		}
-    	if (executor != null) {
-    		// executorをshutdown
-        	executor.shutdown();
-		}
-
+    	try {
+    		if (client != null) {
+       		 	// 接続中ならdisconnect
+    			if (client.isConnected()) {
+   					client.disconnect();
+    			}
+    		}
+    	} catch (MqttException e) {
+    		throw e;
+    	} finally {
+    		try {
+    			// clientをclose
+    			client.close();
+    		} catch (MqttException e) {
+    			throw e;
+    		} finally {
+    			if (executor != null) {
+    				// executorをshutdown
+    				executor.shutdown();
+    			}
+    		}
+    	}
     }
 }
