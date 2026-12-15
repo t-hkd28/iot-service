@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.inject.Inject;
 import jakarta.ws.rs.ClientErrorException;
+import jakarta.ws.rs.DefaultValue;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
@@ -31,7 +32,9 @@ public class SensorResource {
 	@GET
 	@Path("/sensors")
 	
-	public List<SensorData> getSensors(@QueryParam("limit") int limit) {
+	public List<SensorData> getSensors(@QueryParam("limit")
+									   @DefaultValue("100")
+									   int limit) {
 
 		if (limit < 1 || limit > 1000) {
 			ErrorResponse response = new ErrorResponse("1~1000までの数値を半角で入力して下さい");
