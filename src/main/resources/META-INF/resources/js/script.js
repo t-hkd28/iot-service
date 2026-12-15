@@ -55,8 +55,8 @@ function displaySensors(sensors) {
     // 表の既存の行を削除する。
     sensorList.replaceChildren();
     // データが0件の場合は「データはありません。」と表示する。
-    if (limit === "0") {
-        message.textContent = "データはありません。"
+    if (sensors.length === 0) {
+        addCellRow(["データはありません。"], 5);
         // それ以外の場合は、各センサー情報を表の行として追加する。
     } else {
         for (let i = 0;i < sensors.length;i++) {
@@ -80,7 +80,7 @@ function addCellRow(values, columnCount = values.length) {
         // セルへの値の設定には textContent を使う。
         cell.textContent = values[i];
         // valuesが1件だけの場合は、そのセルのcolSpanをcolumnCountにする。
-        if (values === 1) {
+        if (values.length === 1) {
             cell.colSpan = columnCount;
         }
         row.appendChild(cell);
