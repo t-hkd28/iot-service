@@ -32,7 +32,6 @@ class SensorResourceTest {
 
 	@Test
 	void T06_01_件数1の取得() {
-		// TODO（対応するテスト仕様書を参照）：件数1の取得で、サービスから受け取ったデータが返ることを確認する。
 		List<SensorData> expected = List.of(
 				new SensorData("TMP01", SensorType.TEMPERATURE, 23.5, "C",LocalDateTime.parse("2026-11-19T10:30:00")));
 		when(service.findAll(1)).thenReturn(expected);
@@ -47,7 +46,6 @@ class SensorResourceTest {
 
 	@Test
 	void T06_02_上限1000件() {
-		// TODO（対応するテスト仕様書を参照）：上限1000件の指定を正常に処理することを確認する。
 		List<SensorData> expected = List.of(
 				new SensorData("TMP01", SensorType.TEMPERATURE, 23.5, "C",LocalDateTime.parse("2026-11-19T10:30:00")));
 		when(service.findAll(1000)).thenReturn(expected);
@@ -61,7 +59,6 @@ class SensorResourceTest {
 
 	@Test
 	void T06_03_件数0を拒否() {
-		// TODO（対応するテスト仕様書を参照）：下限未満を拒否し、サービス処理を行わないことを確認する。
 		ErrorResponse expected = new ErrorResponse("1~1000までの数値を半角で入力して下さい");
 		
 		ClientErrorException ex = assertThrows(ClientErrorException.class, ()->resource.getSensors(0));
@@ -73,7 +70,6 @@ class SensorResourceTest {
 
 	@Test
 	void T06_04_件数1001を拒否() {
-		// TODO（対応するテスト仕様書を参照）：上限超過を拒否し、サービス処理を行わないことを確認する。
 ErrorResponse expected = new ErrorResponse("1~1000までの数値を半角で入力して下さい");
 		
 		ClientErrorException ex = assertThrows(ClientErrorException.class, ()->resource.getSensors(1001));
