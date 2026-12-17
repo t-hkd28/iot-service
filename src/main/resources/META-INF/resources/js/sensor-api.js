@@ -8,7 +8,7 @@
 export async function getSensors(limit) {
     const response = await fetch(`/api/sensors?limit=${encodeURIComponent(limit)}`);
 
-    if (!response.ok()) {
+    if (!response.ok) {
         const error = await response.json();
         throw new Error(`データを取得できませんでした。:  ${response.status} ${response.statusText} ${error.message}`);
     }
