@@ -7,7 +7,7 @@ import jp.ac.funagi.iot.model.SensorData;
 /**
  * センサーデータの保存先に依存しない、保存・取得操作のインターフェース。
  * <p>
- * CSVやDBなどの具体的な保存方式をサービス層から隠蔽する。
+ * 保存先の具体的な実装をサービス層から隠蔽する。
  * </p>
  */
 public interface SensorDataRepository {
